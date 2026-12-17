@@ -17,7 +17,6 @@ import crypto from "node:crypto";
 const ROOT = process.cwd();
 const PARTS_DIR = path.join(ROOT, "applab/runtime");
 const CANDIDATE_PATH = path.join(ROOT, "applab/applab-api.js");
-const CHUNK_GLOBAL = "webpackChunkblockly_mooc";
 
 function fail(message) {
   console.error(message);
@@ -249,7 +248,7 @@ function parseModuleContainer(containerSource) {
 
 function extractWebpackModules(source, label) {
   const modules = new Map();
-  const marker = new RegExp(CHUNK_GLOBAL + "[\\s\\S]{0,160}?\\.push\\s*\\(", "g");
+  const marker = /\\.push\\s*\\(/g;
   let match;
   let chunkCount = 0;
 
@@ -312,6 +311,10 @@ function main() {
 
   const reference = extractWebpackModules(referenceSource, "reference");
   const candidate = extractWebpackModules(candidateSource, "candidate");
+
+  if (reference.modules.size === 0 || candidate.modules.size === 0) {
+    throw new Error("Module extraction failed: refusing to report an empty comparison (reference=" + reference.modules.size + ", candidate=" + candidate.modules.size + ").");
+  }
 
   const referenceIds = new Set(reference.modules.keys());
   const candidateIds = new Set(candidate.modules.keys());
