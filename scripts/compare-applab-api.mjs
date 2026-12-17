@@ -263,7 +263,9 @@ function extractWebpackModules(source, label) {
     const payloadParts = splitTopLevel(payload.slice(1, -1));
     if (payloadParts.length < 2) continue;
 
-    const found = parseModuleContainer(payloadParts[1]);
+    const moduleContainer = stripOuterParentheses(payloadParts[1]);
+    if (!(moduleContainer.startsWith("[") || moduleContainer.startsWith("{"))) continue;
+    const found = parseModuleContainer(moduleContainer);
     for (const [id, factory] of found) {
       if (modules.has(id) && normalizeFactory(modules.get(id)) !== normalizeFactory(factory)) {
         throw new Error(label + ": module " + id + " is defined differently in multiple chunks");
