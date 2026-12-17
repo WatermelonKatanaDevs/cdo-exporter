@@ -48,7 +48,7 @@ window.preload = async function () {
       }
     }
     (async function() {
-      var storage = new WatermelonKatanaStorage();
+      var storage = new WatermelonKatanaStorage(_FCONFIG_.channel);
       var makeCallback = function(fn,thisArg) {
         const expectedArgs = fn.length;
         return function(...args) {
