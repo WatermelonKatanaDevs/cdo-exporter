@@ -248,7 +248,7 @@ function parseModuleContainer(containerSource) {
 
 function extractWebpackModules(source, label) {
   const modules = new Map();
-  const marker = /\\.push\\s*\\(/g;
+  const marker = /\.push\s*\(/g;
   let match;
   let chunkCount = 0;
 
