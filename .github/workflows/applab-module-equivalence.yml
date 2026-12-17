@@ -1,0 +1,18 @@
+name: App Lab module equivalence
+
+on:
+  push:
+    branches:
+      - applab-module-equivalence-check
+  workflow_dispatch:
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Compare webpack module factories
+        run: node scripts/compare-applab-api.mjs
