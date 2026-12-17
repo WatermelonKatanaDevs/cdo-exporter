@@ -94,7 +94,8 @@ const server = http.createServer(async (req, res) => {
 
   const projectRoot = path.resolve(process.cwd());
   const filename = path.resolve(projectRoot, relativePath);
-  if (filename !== projectRoot && !filename.startsWith(projectRoot + path.sep)) {
+  const projectRootPrefix = projectRoot.endsWith(path.sep) ? projectRoot : projectRoot + path.sep;
+  if (filename !== projectRoot && !filename.startsWith(projectRootPrefix)) {
     res.statusCode = 403;
     return res.end('Forbidden');
   }
