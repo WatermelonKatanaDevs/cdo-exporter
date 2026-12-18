@@ -24,8 +24,8 @@
 
     static getAlphanumericId(len = 16, alphabet) {
       var characters = alphabet || "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-      result = [];
-      for (i = 0; i < len; i++) {
+      var result = [];
+      for (let i = 0; i < len; i++) {
         result.push(characters.charAt(Math.floor(characters.length * Math.random())));
       }
       return result.join("");
