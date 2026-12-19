@@ -4761,7 +4761,7 @@
                     })
                 var n = r(936),
                     i = r(137),
-                    o = '',
+                    o = '/media?u=',
                     a = new RegExp('^https?://', 'i')
                 e.ABSOLUTE_REGEXP = a
                 var u = new RegExp('^https://curriculum.code.org/', 'i'),
